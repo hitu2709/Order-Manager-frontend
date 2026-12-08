@@ -325,11 +325,11 @@ function groupRows(rows) {
     });
   });
 
-  // Convert maps to arrays, add sequential dispatch numbers per party
+  // Convert maps to arrays, add sequential dispatch numbers across all parties
   const parties = [];
+  let dispCounter = 1;
   partyMap.forEach(party => {
     const dispatches = [];
-    let dispCounter = 1;
     party.dispatchMap.forEach(d => {
       dispatches.push({ ...d, seqNo: dispCounter++ });
     });
