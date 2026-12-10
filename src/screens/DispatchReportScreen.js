@@ -106,7 +106,7 @@ const buildDispatchPdfHtml = (data, filters) => {
     const pCode = g2(row, "ac_code") || "";
     const pName = g2(row, "ac_name") || "Unknown";
     const dKey  = String(g2(row, "Trans_no", "challan_no") || "");
-    const dNo   = g2(row, "challan_no") || "";
+    const dNo   = g2(row, "_challanNo", "challan_no") || "";
     const dDate = g2(row, "Date") || "";
     const lrNo  = g2(row, "LRNo") || "-";
     const lrDt  = g2(row, "LRDate") || "";
@@ -189,7 +189,7 @@ const buildDispatchPdfHtml = (data, filters) => {
 
       dispHtml += `
         <tr class="disp-header">
-          <td colspan="6"><b>Dispatch No. ${dispCounter}</b> &nbsp;&nbsp; Date :- ${dateStr}</td>
+          <td colspan="6"><b>Dispatch No. ${disp.dNo || dispCounter}</b> &nbsp;&nbsp; Date :- ${dateStr}</td>
         </tr>
         <tr class="disp-sub">
           <td colspan="6">LR No :- ${disp.lrNo} &nbsp;&nbsp; LR Date :- ${lrDtStr} &nbsp;&nbsp; Transport :- ${disp.trans}</td>
@@ -269,7 +269,7 @@ function groupRows(rows) {
 
     // Dispatch grouping key — use challan_no (the dispatch serial for the day)
     const dispKey   = String(g(row, "Trans_no", "challan_no") || "");
-    const dispNo    = g(row, "challan_no") || "";
+    const dispNo    = g(row, "_challanNo", "challan_no") || "";
     const dispDate  = g(row, "Date") || "";
     const packChrg  = 0;  // legacy placeholder
     const lrNo      = g(row, "LRNo") || "-";
@@ -377,7 +377,7 @@ const ReportView = ({ data }) => {
                   <View key={di}>
                     {/* Dispatch Header row 1 — No. + Date only */}
                     <View style={styles.dispHeader}>
-                      <Text style={styles.dispHeaderText}>Dispatch No. {disp.seqNo}{"     "}</Text>
+                      <Text style={styles.dispHeaderText}>Dispatch No. {disp.dispNo || disp.seqNo}{"     "}</Text>
                       <Text style={styles.dispHeaderText}>Date :- {dateStr}</Text>
                     </View>
                     {/* Dispatch Header row 2 — LR info + Transport */}
